@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Raheem My Love</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0; padding:0; background:linear-gradient(135deg,#2d004b,#4b0082,#8a2be2); color:#FFD700; font-family:Arial,sans-serif; text-align:center; min-height:100vh;}
+.card{background:rgba(255,255,255,0.12); border:2px solid #FFD700; border-radius:25px; margin:15px; padding:25px 18px; box-shadow:0 0 30px #FFD700;}
+h1{font-size:34px; line-height:1.2; text-shadow:0 0 20px gold; animation:glow 1.5s infinite alternate; margin:10px 0;}
+h1 span{font-size:40px; color:#fff; display:block;}
+.big-text{color:#fff; font-size:18px; line-height:1.8; text-align:center;}
+.big-text b{color:#FFD700; font-size:20px;}
+.reebi{color:#FFD700; font-size:22px; font-weight:bold; margin-top:20px; line-height:1.6; text-shadow:0 0 15px gold;}
+.cake{font-size:80px; animation:bounce 1s infinite;}
+button{padding:15px 30px; font-size:18px; border:none; border-radius:30px; background:#FFD700; color:#4b0082; font-weight:bold; width:100%; max-width:300px;}
+.from{color:#FFD700; margin-top:10px;}
+.hearts{font-size:26px; animation:float 2s infinite; padding-top:15px;}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{from{opacity:.8}to{opacity:1; text-shadow:0 0 30px gold}}
+#confetti{position:fixed; top:0; left:0; pointer-events:none; z-index:99;}
+</style>
+</head>
+<body>
+<div class="hearts">💜 ✨ 💛 ✨ 💜</div>
+<div class="card">
+<div class="cake">🎂</div>
+<h1>Happy Birthday <span>Raheem My Love</span></h1>
+<p class="big-text">
+My Dearest Raheem,<br><br>
+Today is not just your birthday, today is the day my favourite person in the whole world was born. You are the most kind, caring, handsome and pure-hearted person I have ever met. Your smile makes my worst days better and your voice is my favourite peace.<br><br>
+Thank you for always being there for me. Thank you for understanding me when no one else did, for standing beside me in my hard times, for making me laugh when I wanted to cry, and for loving me the way you do. You are my best friend, my comfort, my happiness and my home.<br><br>
+I am so lucky to have you in my life. You make everything beautiful just by being you.<br><br>
+<b>My Dua For You:</b><br>
+May Allah bless you with a long, healthy and happy life. May He give you endless success, endless happiness, and everything your heart desires. May all your dreams come true. May Allah protect you from every pain, every evil eye and every sadness. May He keep our bond strong forever and may we celebrate many more birthdays together. Ameen! 🤲<br><br>
+I love you so much, today, tomorrow and forever. 💜
+</p>
+<p class="reebi">Bohat pyar karti hai apki Reebii ap se 💗</p>
+<button onclick="celebrate()">Click For Surprise 🎉</button>
+<p class="from">- Forever Yours ❤️</p>
+</div>
+<canvas id="confetti"></canvas>
+<script>
+function celebrate(){
+alert("Happy Birthday Raheem My Love! 💜 I love you forever!");
+let canvas=document.getElementById("confetti");
+let ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth; canvas.height=window.innerHeight;
+let pieces=[];
+for(let i=0;i<200;i++){pieces.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, s:Math.random()*8+4, c:["#FFD700","#fff","#ff69b4","#c084fc"][Math.floor(Math.random()*4)]});}
+setInterval(()=>{ctx.clearRect(0,0,canvas.width,canvas.height); pieces.forEach(p=>{p.y+=3; if(p.y>canvas.height)p.y=0; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s);});},30);
+}
+</script>
+</body>
+</html>
