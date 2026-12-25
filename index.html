@@ -3,65 +3,152 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday Raheem Meri Jan</title>
+<title>Finally it's 26 December</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0; padding:0; background:linear-gradient(135deg,#2d004b,#4b0082,#8a2be2); color:#FFD700; font-family:Arial,sans-serif; text-align:center; min-height:100vh;}
-.card{background:rgba(255,255,255,0.12); border:2px solid #FFD700; border-radius:25px; margin:15px; padding:25px 18px; box-shadow:0 0 30px #FFD700;}
-h1{font-size:34px; line-height:1.2; text-shadow:0 0 20px gold; animation:glow 1.5s infinite alternate; margin:10px 0;}
-h1 span{font-size:40px; color:#fff; display:block;}
-.big-text{color:#fff; font-size:18px; line-height:1.8; text-align:center;}
-.big-text b{color:#FFD700; font-size:20px;}
-.love-note{background:rgba(255,255,255,0.15); border-radius:20px; padding:20px 15px; margin:20px 0; color:#fff; font-size:18px; line-height:1.9;}
-.love-note b{color:#FFD700; font-size:20px;}
-.reebi{color:#FFD700; font-size:22px; font-weight:bold; margin-top:20px; line-height:1.6; text-shadow:0 0 15px gold;}
-.cake{font-size:80px; animation:bounce 1s infinite;}
-button{padding:15px 30px; font-size:18px; border:none; border-radius:30px; background:#FFD700; color:#4b0082; font-weight:bold; width:100%; max-width:300px;}
-.from{color:#FFD700; margin-top:10px;}
-.hearts{font-size:26px; animation:float 2s infinite; padding-top:15px;}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-@keyframes glow{from{opacity:.8}to{opacity:1; text-shadow:0 0 30px gold}}
-#confetti{position:fixed; top:0; left:0; pointer-events:none; z-index:99;}
+body{margin:0; padding:0; background:#1a0b2e; color:#fff; font-family:'Poppins',Arial,sans-serif; text-align:center; min-height:100vh;}
+#cover{position:fixed; top:0; left:0; width:100%; height:100vh; background:linear-gradient(180deg,#1a0b2e,#2d0a4e); display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:100; padding:30px; transition:all 0.9s ease;}
+#cover.hide{transform:translateY(-100%); opacity:0; pointer-events:none;}
+.cover-line{width:60px; height:1px; background:#d4af37; margin:20px auto;}
+.cover-date{letter-spacing:4px; font-size:12px; color:#d4af37; text-transform:uppercase;}
+.cover-title{font-family:'Playfair Display',serif; font-size:38px; line-height:1.25; color:#fff; margin:10px 0;}
+.cover-title span{color:#d4af37; font-style:italic;}
+.cover-sub{color:#cbb8e8; font-size:16px; font-weight:300; line-height:1.7; max-width:340px;}
+.open-btn{margin-top:30px; padding:14px 36px; font-size:15px; letter-spacing:1px; border:1px solid #d4af37; border-radius:50px; background:transparent; color:#fff; font-weight:500; cursor:pointer;}
+#main{display:none;}
+#main.show{display:block; animation:fadeIn 1s ease;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.container{max-width:650px; margin:0 auto; padding:30px 20px 50px;}
+.card{background:#241138; border:1px solid rgba(212,175,55,0.35); border-radius:18px; padding:38px 28px; box-shadow:0 20px 50px rgba(0,0,0,0.4);}
+h1{font-family:'Playfair Display',serif; font-size:34px; line-height:1.3; margin:10px 0 5px; font-weight:700;}
+h1 span{color:#d4af37; display:block; font-size:38px;}
+.divider{width:50px; height:1px; background:#d4af37; margin:22px auto;}
+.big-text{color:#e9e0f5; font-size:16.5px; line-height:1.9; font-weight:300; text-align:center;}
+.big-text b{color:#d4af37; font-weight:500; letter-spacing:1px; font-size:14px; text-transform:uppercase;}
+.video-box{margin:26px auto; width:100%; max-width:380px;}
+.video-box video{width:100%; border-radius:18px; border:2px solid #d4af37; display:block; background:#000;}
+.video-text{font-family:'Playfair Display',serif; font-size:18px; color:#fff; font-style:italic; margin:10px 0 5px;}
+.love-note{background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:16px; padding:26px 22px; margin:26px 0; color:#e9e0f5; font-size:16px; line-height:1.9; font-weight:300;}
+.love-note b{color:#d4af37; font-weight:500;}
+.reebi{color:#d4af37; font-family:'Playfair Display',serif; font-size:20px; font-style:italic; margin-top:24px; line-height:1.6;}
+button.main-btn{padding:14px 28px; font-size:15px; border:none; border-radius:50px; background:#d4af37; color:#1a0b2e; font-weight:600; width:100%; max-width:300px; margin-top:10px; cursor:pointer;}
+.from{color:#a88fc9; margin-top:14px; font-size:13px; letter-spacing:1px;}
+#confetti{position:fixed; top:0; left:0; pointer-events:none; z-index:999;}
+/* CAKE POPUP */
+#cakePopup{position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(10,2,20,0.95); z-index:200; display:none; flex-direction:column; justify-content:center; align-items:center; padding:20px;}
+#cakePopup.show{display:flex;}
+.cake-title{font-family:'Playfair Display',serif; font-size:26px; margin-bottom:5px;}
+.cake-sub{color:#cbb8e8; font-size:14px; margin-bottom:20px;}
+.cake{position:relative; width:220px; margin-top:45px;}
+.candles{display:flex; justify-content:center; gap:28px; position:absolute; top:-42px; left:0; width:100%;}
+.candle{width:10px; height:40px; background:#fff; border-radius:4px; position:relative;}
+.flame{position:absolute; top:-20px; left:50%; transform:translateX(-50%); width:14px; height:20px; background:#ffcc00; border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; box-shadow:0 0 15px #ffcc00; animation:flick 0.3s infinite alternate;}
+@keyframes flick{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.15)}}
+.candle.off .flame{display:none;}
+.candle.off:after{content:"💨"; position:absolute; top:-22px; left:50%; transform:translateX(-50%); font-size:14px;}
+.layer1{height:55px; background:#ff6b9d; border-radius:12px 12px 8px 8px; position:relative; box-shadow:inset 0 -8px 0 rgba(0,0,0,0.08);}
+.layer2{height:60px; background:#7b2ff7; border-radius:12px 12px 8px 8px; margin-top:4px; position:relative; box-shadow:inset 0 -8px 0 rgba(0,0,0,0.1);}
+.layer3{height:65px; background:#d4af37; border-radius:12px 12px 10px 10px; margin-top:4px;}
+.plate{height:12px; background:#fff; border-radius:50%; margin-top:6px; opacity:0.9;}
+.cake-msg{font-family:'Playfair Display',serif; font-size:20px; color:#d4af37; margin-top:22px; min-height:28px;}
+.blow-btn{margin-top:18px; padding:13px 30px; border:none; border-radius:50px; background:#d4af37; color:#1a0b2e; font-weight:700; font-size:15px; cursor:pointer;}
+.close-btn{margin-top:12px; background:transparent; border:1px solid #fff; color:#fff; padding:10px 22px; border-radius:50px; cursor:pointer;}
 </style>
 </head>
 <body>
-<div class="hearts">💜 ✨ 💛 ✨ 💜</div>
+<div id="cover">
+<p class="cover-date">A Small Surprise</p>
+<div class="cover-title">Finally it's<br><span>26 December</span></div>
+<div class="cover-line"></div>
+<p class="cover-sub">Something made with love, just for you.<br>Please open it with a smile.</p>
+<button class="open-btn" onclick="openSurprise()">TAP TO OPEN</button>
+</div>
+
+<div id="main">
+<div class="container">
 <div class="card">
-<div class="cake">🎂</div>
+<p style="letter-spacing:3px; font-size:12px; color:#d4af37;">HAPPY BIRTHDAY</p>
 <h1>Happy Birthday <span>Raheem Meri Jan</span></h1>
+<div class="divider"></div>
 <p class="big-text">
 My Dearest Raheem,<br><br>
 Thank you for always being there for me. Thank you for understanding me when no one else did, for standing beside me in my hard times, for making me laugh when I wanted to cry, and for loving me the way you do. You are my love, my comfort, my happiness and my home.<br><br>
 I am so lucky to have you in my life. You make everything beautiful just by being you.
 </p>
+<div class="divider"></div>
+<div class="video-box">
+<p class="video-text">For My Cutie Raheem</p>
+<video controls playsinline>
+  <source src="raheem.mp4" type="video/mp4">
+</video>
+<p style="color:#cbb8e8; font-size:13px; margin-top:8px;">Play karke dekho meri jan ❤️</p>
+</div>
+<div class="divider"></div>
 <p class="big-text">
-<b>My Dua For You:</b><br>
-May Allah bless you with a long, healthy and happy life. May He give you endless success, endless happiness, and everything your heart desires. May all your dreams come true. May Allah protect you from every pain, every evil eye and every sadness. May He keep our bond strong forever and may we celebrate many more birthdays together. Ameen! 🤲<br><br>
-I love you so much, today, tomorrow and forever. 💜
+<b>My Dua For You</b><br><br>
+May Allah bless you with a long, healthy and happy life. May He give you endless success, endless happiness, and everything your heart desires. May all your dreams come true. May Allah protect you from every pain, every evil eye and every sadness. May He keep our bond strong forever and may we celebrate many more birthdays together. Ameen!<br><br>
+I love you so much, today, tomorrow and forever.
 </p>
 <div class="love-note">
-<b>I love you so much meri jan 💗</b><br><br>
+<b>I love you so much meri jan</b><br><br>
 Mat overthinking kiya kro, mai tumhary sth hon or rahungi inshallah.<br><br>
-And mujhe please maaf krdain, mainy apko kayi baar hurt kiya. Boht lraiyan ki lekin pyar us se kayi ziada krti hon.<br><br>
-Ab is neechay button ko click kro or OK dabana phir dekhna cutiee sa surprise 🫣<br><br>
+And mujhe please maaf krdain, mainy apko kayi baar hurt kiya. Boht lraiyan ki lekin pyar us se kayi ziada krti hon🥹💗.<br><br>
+Ab is neechay button ko click kro or OK dabana phir dekhna cutiee sa surprise.<br><br>
 Boht pyar se kiya hai ye sab tumhary liye, aaj 24 December ko bnayi ye website, pura din lagi rahi.<br><br>
-Lastly i wanna say again, i lovee youu so muchh 💗 ummmaahhhh 💋💗
+Lastly i wanna say again, i lovee youu so muchh.
 </div>
-<p class="reebi">Bohat pyar karti hai apki Reebii ap se 💗</p>
-<button onclick="celebrate()">Click For Surprise 🎉</button>
-<p class="from">- Forever Yours ❤️</p>
+<p class="reebi">Bohat pyar karti hai apki Reebii ap se</p>
+<button class="main-btn" onclick="celebrate()">Click For Surprise 🎂</button>
+<p class="from">- FOREVER YOURS</p>
 </div>
+</div>
+</div>
+
+<!-- CAKE SURPRISE -->
+<div id="cakePopup">
+<div class="cake">
+<div class="candles">
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+</div>
+<div class="layer1"></div>
+<div class="layer2"></div>
+<div class="layer3"></div>
+<div class="plate"></div>
+</div>
+<p class="cake-msg" id="cakeMsg">3 Candles jal rahi hain...</p>
+<button class="blow-btn" id="blowBtn" onclick="blowCandles()">💨 Candles Bujhao</button>
+<button class="close-btn" onclick="closeCake()">Wapas Jao</button>
+</div>
+
 <canvas id="confetti"></canvas>
 <script>
+function openSurprise(){
+document.getElementById("cover").classList.add("hide");
+document.getElementById("main").classList.add("show");
+setTimeout(()=>{ document.getElementById("cover").style.display="none"; },900);
+}
 function celebrate(){
-alert("Happy Birthday Raheem Meri Jan! 💜 I love you forever!");
+document.getElementById("cakePopup").classList.add("show");
+}
+function closeCake(){
+document.getElementById("cakePopup").classList.remove("show");
+}
+function blowCandles(){
+document.querySelectorAll(".candle").forEach(c=>c.classList.add("off"));
+document.getElementById("cakeMsg").innerText="Happy Birthday Raheem Meri Jan! 🎉 Tumhari wish poori ho Ameen!";
+document.getElementById("blowBtn").style.display="none";
+startConfetti();
+}
+function startConfetti(){
 let canvas=document.getElementById("confetti");
 let ctx=canvas.getContext("2d");
 canvas.width=window.innerWidth; canvas.height=window.innerHeight;
 let pieces=[];
-for(let i=0;i<200;i++){pieces.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, s:Math.random()*8+4, c:["#FFD700","#fff","#ff69b4","#c084fc"][Math.floor(Math.random()*4)]});}
-setInterval(()=>{ctx.clearRect(0,0,canvas.width,canvas.height); pieces.forEach(p=>{p.y+=3; if(p.y>canvas.height)p.y=0; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s);});},30);
+for(let i=0;i<180;i++){pieces.push({x:Math.random()*canvas.width, y:Math.random()*canvas.height, s:Math.random()*6+3, c:["#d4af37","#fff","#ff6b9d","#c084fc"][Math.floor(Math.random()*4)]});}
+setInterval(()=>{ctx.clearRect(0,0,canvas.width,canvas.height); pieces.forEach(p=>{p.y+=2.5; if(p.y>canvas.height)p.y=0; ctx.fillStyle=p.c; ctx.fillRect(p.x,p.y,p.s,p.s);});},30);
 }
 </script>
 </body>
